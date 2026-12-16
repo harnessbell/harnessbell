@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run standard library unit & E2E tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build wheel, sdist, and zipapp (.pyz)
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          python scripts/build_pyz.py
+
+      - name: Clean venv wheel & zipapp smoke test
+        run: |
+          python -m venv /tmp/smoke-venv
+          /tmp/smoke-venv/bin/pip install dist/*.whl
+          /tmp/smoke-venv/bin/harnessbell --version
+          /tmp/smoke-venv/bin/harnessbell skill >/dev/null
+          /tmp/smoke-venv/bin/harnessbell ps --json
+          /tmp/smoke-venv/bin/harnessbell hooks status --json
+          mkdir -p /tmp/smoke-proj
+          HOME=/tmp/smoke-home /tmp/smoke-venv/bin/harnessbell run --cwd /tmp/smoke-proj --task-id SMOKE-1 -- python -c "print('wheel-smoke-ok')"
+          HOME=/tmp/smoke-home /tmp/smoke-venv/bin/harnessbell recover --cwd /tmp/smoke-proj
+          python dist/harnessbell.pyz --version
+          python dist/harnessbell.pyz skill >/dev/null
+          python dist/harnessbell.pyz ps
+          set +e
+          HOME=/tmp/smoke-home python dist/harnessbell.pyz run --cwd /tmp/smoke-proj -- python -c "import sys; sys.exit(42)"
+          rc_42=$?
+          HOME=/tmp/smoke-home python dist/harnessbell.pyz unknown-cmd
+          rc_2=$?
+          set -e
+          test "$rc_42" -eq 42
+          test "$rc_2" -eq 2

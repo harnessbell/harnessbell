@@ -1,0 +1,26 @@
+name: Hook Adapter Request
+description: Request support for another AI coding CLI harness
+title: "[Adapter]: "
+labels: ["enhancement", "adapter"]
+body:
+  - type: input
+    id: cli_name
+    attributes:
+      label: CLI Name & Homepage
+      placeholder: "e.g. Aider / OpenCode / Goose"
+    validations:
+      required: true
+  - type: input
+    id: config_path
+    attributes:
+      label: Hook / Notification Config Path
+      placeholder: "e.g. ~/.config/<cli>/hooks.json"
+    validations:
+      required: true
+  - type: textarea
+    id: payload_sample
+    attributes:
+      label: Sample Hook Event Payload
+      description: Paste a redacted example JSON/TOML/argv payload emitted by the CLI.
+    validations:
+      required: true

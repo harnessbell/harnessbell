@@ -1,0 +1,29 @@
+name: Bug Report
+description: Report a defect in harnessbell
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the bug
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. harnessbell run --cwd ...
+        2. Observed exit code / output...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, harnessbell version, and wrapped CLI (if any)
+      placeholder: "macOS 15.2 / Python 3.12 / harnessbell 0.1.0 / claude 1.x"
+    validations:
+      required: true

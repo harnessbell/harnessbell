@@ -1,0 +1,148 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full test suite
+        run: python -m unittest discover -s tests -v
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel, sdist, and harnessbell.pyz
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          python scripts/build_pyz.py
+          (cd dist && sha256sum *.whl *.tar.gz harnessbell.pyz > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-artifacts
+          path: dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-artifacts
+          path: dist
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/harnessbell.pyz
+            dist/SHA256SUMS.txt
+
+  publish-pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/harnessbell
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pypi-dist
+          path: dist
+      - name: Publish to PyPI via Trusted Publishing (OIDC)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+  update-homebrew-tap:
+    needs: publish-pypi
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_HOMEBREW_TAP == 'true' }}
+    steps:
+      - name: Checkout homebrew-tap
+        uses: actions/checkout@v4
+        with:
+          repository: harnessbell/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+
+      - name: Update Formula/harnessbell.rb from PyPI sdist
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.error, urllib.request
+
+          version = os.environ["TAG"].lstrip("v")
+          meta_url = f"https://pypi.org/pypi/harnessbell/{version}/json"
+          data = None
+          for attempt in range(6):
+              try:
+                  with urllib.request.urlopen(meta_url, timeout=20) as resp:
+                      data = json.load(resp)
+                  break
+              except (urllib.error.HTTPError, urllib.error.URLError):
+                  if attempt == 5:
+                      raise
+                  time.sleep(5)
+          sdist = next(u for u in data["urls"] if u["packagetype"] == "sdist")
+          sdist_url = sdist["url"]
+          sha256 = sdist["digests"]["sha256"]
+
+          formula = f'''class Harnessbell < Formula
+            include Language::Python::Virtualenv
+
+            desc "Process supervisor, single-flight lock, hooks, and webhooks for AI coding CLIs"
+            homepage "https://github.com/harnessbell/harnessbell"
+            url "{sdist_url}"
+            sha256 "{sha256}"
+            license "MIT"
+
+            depends_on "python@3.12"
+
+            def install
+              virtualenv_install_with_resources
+            end
+
+            test do
+              assert_match "harnessbell {version}", shell_output("#{{bin}}/harnessbell --version")
+            end
+          end
+          '''
+          os.makedirs("tap/Formula", exist_ok=True)
+          with open("tap/Formula/harnessbell.rb", "w", encoding="utf-8") as f:
+              f.write(formula)
+          PY
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/harnessbell.rb
+          git diff --cached --quiet || (git commit -m "harnessbell ${GITHUB_REF_NAME#v}" && git push)
