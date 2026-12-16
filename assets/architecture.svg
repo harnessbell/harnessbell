@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">HarnessBell Architecture and Parallel Webhook Fan-Out</title>
+  <desc id="arch-desc">Three-column architecture diagram showing Any Coding Agent CLI flowing into the HarnessBell Supervisor (Single-Flight Lock, Zero Project Writes, Additive Lifecycle Hooks, Crash &amp; Orphan Recovery) and fanning out in parallel to Slack, Discord, ntfy, and Custom Bot JSON webhooks within a 5-second cap.</desc>
+
+  <defs>
+    <linearGradient id="arch-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+
+    <radialGradient id="mid-glow" cx="47%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="right-glow" cx="88%" cy="52%" r="34%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14" />
+      <stop offset="65%" stop-color="#10B981" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="mid-card-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131C31" />
+      <stop offset="100%" stop-color="#0D1526" />
+    </linearGradient>
+
+    <linearGradient id="amber-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.15" />
+    </linearGradient>
+
+    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.065" />
+    </pattern>
+
+    <clipPath id="arch-clip">
+      <rect x="2" y="2" width="1196" height="436" rx="20" />
+    </clipPath>
+
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F59E0B" />
+    </marker>
+
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#10B981" />
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="2" y="2" width="1196" height="436" rx="20" fill="url(#arch-bg)" />
+
+  <g clip-path="url(#arch-clip)">
+    <rect x="2" y="2" width="1196" height="436" fill="url(#arch-grid)" />
+    <rect x="2" y="2" width="1196" height="436" fill="url(#mid-glow)" />
+    <rect x="2" y="2" width="1196" height="436" fill="url(#right-glow)" />
+  </g>
+
+  <!-- Outer Border for Light & Dark Theme Contrast -->
+  <rect x="2" y="2" width="1196" height="436" rx="20" fill="none" stroke="#334155" stroke-opacity="0.75" stroke-width="1.5" />
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
+
+    <!-- ==================== COLUMN 1: Any Coding Agent CLI ==================== -->
+    <g>
+      <rect x="32" y="26" width="274" height="388" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#334155" stroke-width="1.25" />
+      <text x="50" y="51" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">01 · WRAPPED AGENTS</text>
+      <text x="50" y="74" font-size="15.5" font-weight="700" fill="#F8FAFC">Any Coding Agent CLI</text>
+      <line x1="50" y1="88" x2="288" y2="88" stroke="#1E293B" stroke-width="1" />
+
+      <!-- 6 CLI Rows -->
+      <g transform="translate(50, 102)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#F59E0B" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Claude Code</text>
+      </g>
+
+      <g transform="translate(50, 152)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#10B981" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">OpenAI Codex CLI</text>
+      </g>
+
+      <g transform="translate(50, 202)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#38BDF8" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Gemini CLI</text>
+      </g>
+
+      <g transform="translate(50, 252)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#A78BFA" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Cursor CLI</text>
+      </g>
+
+      <g transform="translate(50, 302)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#FB7185" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Antigravity (agy)</text>
+      </g>
+
+      <g transform="translate(50, 352)">
+        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="21" r="4" fill="#94A3B8" />
+        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Any POSIX CLI</text>
+      </g>
+    </g>
+
+    <!-- ==================== FLOW ARROWS: LEFT -> MIDDLE ==================== -->
+    <g fill="none" stroke="#F59E0B" stroke-width="1.75" stroke-opacity="0.72">
+      <path d="M 306 148 C 334 148, 332 212, 357 212" marker-end="url(#arrow-amber)" />
+      <path d="M 306 224 L 357 224" marker-end="url(#arrow-amber)" />
+      <path d="M 306 300 C 334 300, 332 236, 357 236" marker-end="url(#arrow-amber)" />
+    </g>
+    <circle cx="306" cy="148" r="3" fill="#F59E0B" />
+    <circle cx="306" cy="224" r="3" fill="#F59E0B" />
+    <circle cx="306" cy="300" r="3" fill="#F59E0B" />
+
+    <!-- ==================== COLUMN 2: HarnessBell Supervisor (Highlighted) ==================== -->
+    <g>
+      <rect x="362" y="26" width="408" height="388" rx="16" fill="url(#mid-card-fill)" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="1.75" />
+      <line x1="386" y1="26.75" x2="746" y2="26.75" stroke="url(#amber-line)" stroke-width="2.5" stroke-linecap="round" />
+
+      <text x="380" y="51" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#FBBF24">02 · ZERO-DEPENDENCY CORE</text>
+      <text x="380" y="74" font-size="15.5" font-weight="700" fill="#F8FAFC">HarnessBell Supervisor</text>
+      <line x1="380" y1="88" x2="752" y2="88" stroke="#334155" stroke-opacity="0.75" stroke-width="1" />
+
+      <!-- Card 1: Single-Flight Lock -->
+      <g transform="translate(380, 104)">
+        <rect x="0" y="0" width="372" height="62" rx="10" fill="#1E293B" fill-opacity="0.78" stroke="#475569" stroke-opacity="0.75" stroke-width="1" />
+        <rect x="14" y="17" width="28" height="28" rx="7" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 23 29 V 26 A 5 5 0 0 1 33 26 V 29 M 22 29 H 34 V 38 H 22 Z" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="52" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Single-Flight Lock (flock)</text>
+        <text x="52" y="47" font-size="11" font-weight="400" fill="#94A3B8">Blocks duplicate --task-id runs (exit 2)</text>
+      </g>
+
+      <!-- Card 2: Zero Project Writes -->
+      <g transform="translate(380, 178)">
+        <rect x="0" y="0" width="372" height="62" rx="10" fill="#1E293B" fill-opacity="0.78" stroke="#475569" stroke-opacity="0.75" stroke-width="1" />
+        <rect x="14" y="17" width="28" height="28" rx="7" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 21 25 H 27 L 29 27 H 35 V 37 H 21 Z" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linejoin="round" />
+        <text x="52" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Zero Project Writes (~/.local/state)</text>
+        <text x="52" y="47" font-size="11" font-weight="400" fill="#94A3B8">State in ~/.local/state/harnessbell; never --cwd</text>
+      </g>
+
+      <!-- Card 3: Additive Lifecycle Hooks -->
+      <g transform="translate(380, 252)">
+        <rect x="0" y="0" width="372" height="62" rx="10" fill="#1E293B" fill-opacity="0.78" stroke="#475569" stroke-opacity="0.75" stroke-width="1" />
+        <rect x="14" y="17" width="28" height="28" rx="7" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 23 26 L 28 31 L 23 36 M 29 36 H 34" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="52" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Additive Lifecycle Hooks</text>
+        <text x="52" y="47" font-size="11" font-weight="400" fill="#94A3B8">Normalizes events; fast-exits TTY runs</text>
+      </g>
+
+      <!-- Card 4: Crash & Orphan Recovery -->
+      <g transform="translate(380, 326)">
+        <rect x="0" y="0" width="372" height="62" rx="10" fill="#1E293B" fill-opacity="0.78" stroke="#475569" stroke-opacity="0.75" stroke-width="1" />
+        <rect x="14" y="17" width="28" height="28" rx="7" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1" />
+        <path d="M 22 31 A 6 6 0 1 1 25 36 M 22 27 V 31 H 26" fill="none" stroke="#C4B5FD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="52" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Crash &amp; Orphan Recovery</text>
+        <text x="52" y="47" font-size="11" font-weight="400" fill="#94A3B8">Sweeps dead wrappers; writes .exit files</text>
+      </g>
+    </g>
+
+    <!-- ==================== FLOW ARROWS: MIDDLE -> RIGHT (Parallel Fan-Out) ==================== -->
+    <g fill="none" stroke="#10B981" stroke-width="1.75" stroke-opacity="0.78">
+      <path d="M 770 206 C 796 206, 794 135, 817 135" marker-end="url(#arrow-emerald)" />
+      <path d="M 770 218 C 794 218, 796 209, 817 209" marker-end="url(#arrow-emerald)" />
+      <path d="M 770 230 C 794 230, 796 283, 817 283" marker-end="url(#arrow-emerald)" />
+      <path d="M 770 242 C 796 242, 794 357, 817 357" marker-end="url(#arrow-emerald)" />
+    </g>
+    <circle cx="770" cy="206" r="3" fill="#10B981" />
+    <circle cx="770" cy="218" r="3" fill="#10B981" />
+    <circle cx="770" cy="230" r="3" fill="#10B981" />
+    <circle cx="770" cy="242" r="3" fill="#10B981" />
+
+    <!-- ==================== COLUMN 3: Parallel Completion Bell ==================== -->
+    <g>
+      <rect x="822" y="26" width="346" height="388" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.35" />
+      <text x="842" y="51" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#34D399">03 · PARALLEL FAN-OUT</text>
+      <text x="842" y="74" font-size="14.5" font-weight="700" fill="#F8FAFC">Parallel Completion Bell (≤5s cap)</text>
+      <line x1="842" y1="88" x2="1148" y2="88" stroke="#1E293B" stroke-width="1" />
+
+      <!-- Target 1: Slack -->
+      <g transform="translate(842, 104)">
+        <rect x="0" y="0" width="306" height="62" rx="10" fill="#1E293B" fill-opacity="0.68" stroke="#334155" stroke-width="1" />
+        <circle cx="24" cy="31" r="10" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="24" cy="31" r="3.5" fill="#10B981" />
+        <text x="44" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Slack</text>
+        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">hooks.slack.com · auto-formatted</text>
+      </g>
+
+      <!-- Target 2: Discord -->
+      <g transform="translate(842, 178)">
+        <rect x="0" y="0" width="306" height="62" rx="10" fill="#1E293B" fill-opacity="0.68" stroke="#334155" stroke-width="1" />
+        <circle cx="24" cy="31" r="10" fill="#818CF8" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="24" cy="31" r="3.5" fill="#818CF8" />
+        <text x="44" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Discord</text>
+        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">discord.com/api/webhooks · auto</text>
+      </g>
+
+      <!-- Target 3: ntfy (Phone) -->
+      <g transform="translate(842, 252)">
+        <rect x="0" y="0" width="306" height="62" rx="10" fill="#1E293B" fill-opacity="0.68" stroke="#334155" stroke-width="1" />
+        <circle cx="24" cy="31" r="10" fill="#F59E0B" fill-opacity="0.16" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="24" cy="31" r="3.5" fill="#FBBF24" />
+        <text x="44" y="28" font-size="14" font-weight="600" fill="#F8FAFC">ntfy (Phone)</text>
+        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">ntfy.sh push · mobile &amp; desktop</text>
+      </g>
+
+      <!-- Target 4: Custom Bot / Webhook JSON -->
+      <g transform="translate(842, 326)">
+        <rect x="0" y="0" width="306" height="62" rx="10" fill="#1E293B" fill-opacity="0.68" stroke="#334155" stroke-width="1" />
+        <circle cx="24" cy="31" r="10" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1" />
+        <circle cx="24" cy="31" r="3.5" fill="#38BDF8" />
+        <text x="44" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Custom Bot / Webhook JSON</text>
+        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">Schema v1 · loopback proxy bypass</text>
+      </g>
+    </g>
+
+  </g>
+</svg>

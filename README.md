@@ -1,14 +1,27 @@
-# harnessbell
+<p align="center">
+  <img src="assets/banner.svg" alt="HarnessBell — Zero-dependency process supervisor and completion bell for AI coding agents" width="100%" />
+</p>
 
-**Zero-dependency process supervisor, single-flight task lock, unified lifecycle hooks, and completion webhooks for AI coding agent CLIs** (Claude Code, Codex CLI, Gemini CLI, Cursor CLI, Antigravity, and any shell command).
+<p align="center">
+  <a href="https://github.com/harnessbell/harnessbell/actions/workflows/ci.yml"><img src="https://github.com/harnessbell/harnessbell/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://pypi.org/project/harnessbell/"><img src="https://img.shields.io/pypi/v/harnessbell?color=10b981" alt="PyPI" /></a>
+  <a href="https://pypi.org/project/harnessbell/"><img src="https://img.shields.io/pypi/pyversions/harnessbell?color=3b82f6" alt="Python" /></a>
+  <img src="https://img.shields.io/badge/dependencies-0%20(stdlib%20only)-f59e0b" alt="Dependencies: 0 (stdlib only)" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b" alt="License: MIT" /></a>
+</p>
 
----
+<p align="center">
+  <strong>Zero-dependency process supervisor, single-flight task lock, unified lifecycle hooks, and parallel completion webhooks for AI coding agent CLIs</strong><br />
+  <sub>Claude Code · OpenAI Codex CLI · Gemini CLI · Cursor CLI · Antigravity (<code>agy</code>) · Any POSIX CLI</sub>
+</p>
 
-## Why `harnessbell`?
+<br />
 
-Running coding agents from cron, bots, CI, or multiple terminal tabs breaks in predictable ways. `harnessbell` wraps any agent CLI in a thin, POSIX-native supervisor without touching your repository or altering official CLI binaries.
+## Why HarnessBell?
 
-| Problem | Without `harnessbell` | With `harnessbell` |
+Running coding agents from cron, bots, CI, or multiple terminal tabs breaks in predictable ways. HarnessBell wraps any agent CLI in a thin, POSIX-native supervisor without touching your repository or altering official CLI binaries.
+
+| Problem | Without HarnessBell | With HarnessBell |
 | :--- | :--- | :--- |
 | **Duplicate runs** | Two bots or cron triggers edit the same task concurrently | `--task-id` acquires a single-flight `flock` + registry check; duplicate live runs exit `2` immediately |
 | **Dirty workspaces** | Temp PID files, logs, and receipts pollute `git status` | **Zero bytes written inside `--cwd`**; all state lives in `~/.local/state/harnessbell` (`realpath` enforced) |
@@ -16,11 +29,21 @@ Running coding agents from cron, bots, CI, or multiple terminal tabs breaks in p
 | **Silent crashes (`SIGKILL`)** | Dead wrapper leaves stale locks and hanging downstream pipelines | `harnessbell recover` sweeps vanished wrappers and writes terminal `.exit` receipts |
 | **Waiting for notifications** | Polling logs or maintaining per-CLI notification scripts | Built-in parallel multi-target `auto \| json \| slack \| discord \| ntfy` webhooks sharing a 5s hard cap |
 
----
+<br />
+
+## Architecture
+
+HarnessBell isolates all locking, state tracking, and normalized lifecycle events outside your workspace, then fans out completion alerts across every configured webhook target concurrently within a strict 5-second wall-clock budget.
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="HarnessBell Architecture and Parallel Webhook Fan-Out" width="100%" />
+</p>
+
+<br />
 
 ## For AI Agents
 
-Copy and paste this instruction to your AI coding assistant or bot (**OpenClaw**, **OpenMausBot**, **Claude Code**, **Codex**, or **Cursor**) to set up `harnessbell` automatically:
+Copy and paste this instruction to your AI coding assistant or bot (**OpenClaw**, **OpenMausBot**, **Claude Code**, **Codex**, or **Cursor**) to set up HarnessBell automatically:
 
 ```text
 Read https://raw.githubusercontent.com/harnessbell/harnessbell/main/SKILL.md and set up harnessbell for dispatching coding agents.
@@ -28,7 +51,7 @@ Read https://raw.githubusercontent.com/harnessbell/harnessbell/main/SKILL.md and
 
 Once installed, agents can also print the same embedded manual offline via `harnessbell skill`.
 
----
+<br />
 
 ## Quickstart
 
@@ -47,7 +70,7 @@ harnessbell ps
 harnessbell recover --all
 ```
 
----
+<br />
 
 ## Demo
 
@@ -63,7 +86,7 @@ Key workflow shown in [`scripts/demo.tape`](scripts/demo.tape):
 2. `harnessbell run --task-id FEAT-42 --task-title 'Add OAuth callback tests' -- ...` — supervise a task with single-flight locking and completion notifications.
 3. `harnessbell ps` & `harnessbell recover --dry-run` — inspect live runs and verify crash recovery.
 
----
+<br />
 
 ## Compatibility Matrix
 
@@ -88,18 +111,18 @@ Ready-to-copy templates live in [`integrations/`](integrations/):
 - [`integrations/n8n/README.md`](integrations/n8n/README.md) — n8n Webhook node payload routing
 - [`integrations/cron-systemd/README.md`](integrations/cron-systemd/README.md) — Cron and `systemd` user timers
 
----
+<br />
 
 ## ToS & Credential Safety
 
-`harnessbell` is designed to respect CLI Terms of Service and user credentials:
+HarnessBell is designed to respect CLI Terms of Service and user credentials:
 
-- **No binary patching**: Official CLI executables are never modified or wrapped with LD_PRELOAD/shims.
-- **No credential access**: `harnessbell` never reads, stores, intercepts, or proxies OAuth tokens or API keys.
+- **No binary patching**: Official CLI executables are never modified or wrapped with `LD_PRELOAD` or shims.
+- **No credential access**: HarnessBell never reads, stores, intercepts, or proxies OAuth tokens or API keys.
 - **Zero interference in interactive sessions**: Installed hooks check `HARNESSBELL_ACTIVE == "1"` first and exit immediately (`os._exit(0)`) when you run a CLI interactively.
 - **Additive & reversible**: `harnessbell hooks install` creates timestamped backups (`*.harnessbell-bak-<timestamp>`), verifies round-trip equivalence before writing, never overwrites custom Codex `notify` settings, and cleanly removes only its own entries via `harnessbell hooks uninstall`.
 
----
+<br />
 
 ## CLI Reference
 
@@ -150,7 +173,7 @@ harnessbell skill
 
 Prints the embedded [`SKILL.md`](SKILL.md) Agent Skill manual to stdout (works offline in wheel, `uvx`, `pipx`, Homebrew, and `harnessbell.pyz` installs).
 
----
+<br />
 
 ## Environment Variables & Webhooks
 
@@ -165,7 +188,7 @@ Prints the embedded [`SKILL.md`](SKILL.md) Agent Skill manual to stdout (works o
 | `HARNESSBELL_HOOK_CMD` | Detached shell command spawned on events (`HARNESSBELL_EVENT_FILE`, `HARNESSBELL_EVENT_STATUS`, `HARNESSBELL_EVENT_NAME`) |
 | `HARNESSBELL_BLOCKED_PATTERNS` | Extra comma-separated blocked phrases, or `off` to disable heuristic scanning |
 
-`harnessbell` supports **native multi-target webhook fanout**:
+HarnessBell supports **native multi-target webhook fanout**:
 
 - Repeat `--webhook-url` on `harnessbell run` to add per-invocation callbacks while preserving global defaults in `HARNESSBELL_WEBHOOK_URL` and `HARNESSBELL_WEBHOOK_URLS` (comma- or newline-separated).
 - All sources are merged, deduplicated while preserving input order, and delivered concurrently in parallel threads under a single shared deadline (`HARNESSBELL_WEBHOOK_TIMEOUT`, 5s max).
@@ -180,7 +203,7 @@ harnessbell run --cwd /path/to/repo --task-id FEAT-42 \
   -- claude -p "Implement feature"
 ```
 
----
+<br />
 
 ## License
 
