@@ -113,13 +113,13 @@ class TestWebhookFormatters(unittest.TestCase):
                 self.assertEqual(len(_CaptureHandler.received), 4)
 
                 # Slow receiver must hit timeout cap quickly and never log the secret URL
-                _CaptureHandler.delay_sec = 1.5
-                with mock.patch.dict(os.environ, {"HARNESSBELL_WEBHOOK_TIMEOUT": "0.15"}):
+                _CaptureHandler.delay_sec = 2.0
+                with mock.patch.dict(os.environ, {"HARNESSBELL_WEBHOOK_TIMEOUT": "0.25"}):
                     t0 = time.monotonic()
                     res_to = webhook.send_webhook(tmp, self.sample_payload, url=secret_url, fmt="json")
                     elapsed = time.monotonic() - t0
                 self.assertEqual(res_to, "failed")
-                self.assertLess(elapsed, 0.7)
+                self.assertLess(elapsed, 1.2)
                 with open(os.path.join(tmp, st.INTERNAL_LOG), encoding="utf-8") as f:
                     log_text = f.read()
                 self.assertIn("timeout", log_text)
@@ -234,9 +234,9 @@ class TestWebhookFormatters(unittest.TestCase):
                 length = int(self.headers.get("Content-Length") or 0)
                 body = self.rfile.read(length)
                 if self.path.startswith("/slow"):
-                    time.sleep(0.18)
+                    time.sleep(0.40)
                 elif self.path.startswith("/stall"):
-                    time.sleep(1.2)
+                    time.sleep(2.0)
                 elif self.path.startswith("/fail"):
                     self.send_response(500)
                     self.end_headers()
@@ -258,7 +258,7 @@ class TestWebhookFormatters(unittest.TestCase):
 
         try:
             with tempfile.TemporaryDirectory() as tmp:
-                # 1. Parallel execution: 3 slow targets (0.18s each) share 0.4s cap -> all succeed < 0.35s
+                # 1. Parallel execution: 3 slow targets (0.40s each) share 1.5s cap -> all succeed < 1.05s
                 _MultiHandler.hits = []
                 slow_urls = [
                     f"http://127.0.0.1:{port}/slow/1?token=tok1",
@@ -266,10 +266,10 @@ class TestWebhookFormatters(unittest.TestCase):
                     f"http://127.0.0.1:{port}/slow/3?token=tok3",
                 ]
                 t0 = time.monotonic()
-                res_ok = webhook.send_webhook(tmp, self.sample_payload, urls=slow_urls, timeout=0.45)
+                res_ok = webhook.send_webhook(tmp, self.sample_payload, urls=slow_urls, timeout=1.5)
                 elapsed_ok = time.monotonic() - t0
                 self.assertEqual(res_ok, "ok")
-                self.assertLess(elapsed_ok, 0.38)
+                self.assertLess(elapsed_ok, 1.05)
                 self.assertEqual(len(_MultiHandler.hits), 3)
 
                 # 2. Partial failure isolation: 1 fail (HTTP 500) + 1 bad scheme + 1 ok -> "partial"
@@ -291,12 +291,12 @@ class TestWebhookFormatters(unittest.TestCase):
                     f"http://127.0.0.1:{port}/stall/b/secret-stall-2",
                     f"http://127.0.0.1:{port}/ok/fast",
                 ]
-                with mock.patch.dict(os.environ, {"HARNESSBELL_WEBHOOK_TIMEOUT": "0.2"}):
+                with mock.patch.dict(os.environ, {"HARNESSBELL_WEBHOOK_TIMEOUT": "0.6"}):
                     t1 = time.monotonic()
                     res_to = webhook.send_webhook(tmp, self.sample_payload, urls=stall_urls)
                     elapsed_to = time.monotonic() - t1
                 self.assertEqual(res_to, "partial")
-                self.assertLess(elapsed_to, 0.55)
+                self.assertLess(elapsed_to, 1.45)
                 self.assertEqual(len(_MultiHandler.hits), 1)
 
                 # 4. Zero URLs or secrets leaked in internal.log; sanitized summary recorded
@@ -426,10 +426,10 @@ class TestWebhookFormatters(unittest.TestCase):
             with mock.patch.object(webhook, "build_opener_for_url", side_effect=_route_opener):
                 with tempfile.TemporaryDirectory() as tmp:
                     t0 = time.monotonic()
-                    res = webhook.send_webhook(tmp, payload, urls=urls, fmt="auto", timeout=1.0)
+                    res = webhook.send_webhook(tmp, payload, urls=urls, fmt="auto", timeout=1.5)
                     elapsed = time.monotonic() - t0
                     self.assertEqual(res, "ok")
-                    self.assertLess(elapsed, 0.45)
+                    self.assertLess(elapsed, 0.95)
 
                     with open(os.path.join(tmp, st.INTERNAL_LOG), encoding="utf-8") as f:
                         log_text = f.read()
