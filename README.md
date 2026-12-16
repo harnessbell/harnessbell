@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="HarnessBell — Zero-dependency process supervisor and completion bell for AI coding agents" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img src="assets/banner-light.svg" alt="HarnessBell — Zero-dependency process supervisor and completion bell for AI coding agents" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -8,6 +12,10 @@
   <a href="https://pypi.org/project/harnessbell/"><img src="https://img.shields.io/pypi/pyversions/harnessbell?color=3b82f6" alt="Python" /></a>
   <img src="https://img.shields.io/badge/dependencies-0%20(stdlib%20only)-f59e0b" alt="Dependencies: 0 (stdlib only)" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b" alt="License: MIT" /></a>
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -36,7 +44,11 @@ Running coding agents from cron, bots, CI, or multiple terminal tabs breaks in p
 HarnessBell isolates all locking, state tracking, and normalized lifecycle events outside your workspace, then fans out completion alerts across every configured webhook target concurrently within a strict 5-second wall-clock budget.
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="HarnessBell Architecture and Parallel Webhook Fan-Out" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/architecture-light.svg" />
+    <img src="assets/architecture-light.svg" alt="HarnessBell Architecture and Parallel Webhook Fan-Out" width="100%" />
+  </picture>
 </p>
 
 <br />

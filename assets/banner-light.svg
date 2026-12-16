@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="banner-light-title banner-light-desc">
+  <title id="banner-light-title">HarnessBell — Process Supervisor &amp; Completion Bell for AI Coding Agents</title>
+  <desc id="banner-light-desc">Zero-dependency process supervisor and parallel completion bell for AI coding agents. Python 3.10+ Stdlib Only, 5 Native Agent Hooks, Parallel Webhooks (≤5s).</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FCFDFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+
+    <radialGradient id="amber-glow" cx="16%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#FEF3C7" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="emerald-glow" cx="86%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#D1FAE5" stop-opacity="0.65" />
+      <stop offset="60%" stop-color="#D1FAE5" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#D1FAE5" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="top-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
+      <stop offset="30%" stop-color="#F59E0B" stop-opacity="0.26" />
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="badge-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#334155" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="bell-gold" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="35%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    <pattern id="subtle-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-width="0.75" stroke-opacity="0.11" />
+    </pattern>
+
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="1196" height="296" rx="20" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Rounded Card -->
+  <rect x="2" y="2" width="1196" height="296" rx="20" fill="url(#bg-grad)" />
+
+  <g clip-path="url(#card-clip)">
+    <rect x="2" y="2" width="1196" height="296" fill="url(#subtle-grid)" />
+    <rect x="2" y="2" width="1196" height="296" fill="url(#amber-glow)" />
+    <rect x="2" y="2" width="1196" height="296" fill="url(#emerald-glow)" />
+    <line x1="80" y1="2.5" x2="1120" y2="2.5" stroke="url(#top-sheen)" stroke-width="1.5" />
+  </g>
+
+  <!-- Crisp border for light GitHub background -->
+  <rect x="2" y="2" width="1196" height="296" rx="20" fill="none" stroke="#E2E8F0" stroke-width="1.5" />
+
+  <!-- Left Icon Badge: Dark Indigo #0F172A Badge + Minimalist Geometric Golden Bell + Terminal >_ -->
+  <g transform="translate(72, 64)">
+    <rect x="0" y="0" width="172" height="172" rx="34" fill="#0F172A" stroke="url(#badge-border)" stroke-width="1.75" />
+    <rect x="8" y="8" width="156" height="156" rx="28" fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="1" />
+
+    <!-- Subtle acoustic chime arcs -->
+    <path d="M 41 64 A 48 48 0 0 1 56 41" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6" />
+    <path d="M 131 64 A 48 48 0 0 0 116 41" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6" />
+
+    <!-- Emerald active dot -->
+    <circle cx="144" cy="28" r="7" fill="#10B981" fill-opacity="0.24" />
+    <circle cx="144" cy="28" r="4" fill="#10B981" />
+
+    <!-- Geometric Golden Bell -->
+    <circle cx="86" cy="39" r="6" fill="none" stroke="url(#bell-gold)" stroke-width="3.5" />
+    <path d="M 86 46 C 63 46 51 62 51 84 L 51 104 C 51 112 45 118 40 122 C 38.5 123.2 39.4 125.5 41.3 125.5 L 130.7 125.5 C 132.6 125.5 133.5 123.2 132 122 C 127 118 121 112 121 104 L 121 84 C 121 62 109 46 86 46 Z" fill="url(#bell-gold)" />
+    <!-- Bell clapper -->
+    <path d="M 75 131 A 11.5 11.5 0 0 0 97 131 Z" fill="#F59E0B" />
+
+    <!-- Terminal >_ prompt carved geometrically inside bell -->
+    <path d="M 68 80 L 80 89 L 68 98" fill="none" stroke="#0B1120" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="87" y1="98" x2="104" y2="98" stroke="#0B1120" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Right Typography & Feature Pills -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
+    <text x="284" y="114" font-size="58" font-weight="700" letter-spacing="-1.4" fill="#0F172A">HarnessBell</text>
+
+    <text x="284" y="156" font-size="18" font-weight="400" fill="#475569">Zero-dependency process supervisor &amp; parallel completion bell for AI coding agents.</text>
+
+    <!-- Pill 1 -->
+    <g transform="translate(284, 190)">
+      <rect x="0" y="0" width="232" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+      <circle cx="22" cy="19" r="4.5" fill="#059669" />
+      <text x="36" y="24" font-size="14" font-weight="500" fill="#1E293B">Python 3.10+ · Stdlib Only</text>
+    </g>
+
+    <!-- Pill 2 -->
+    <g transform="translate(532, 190)">
+      <rect x="0" y="0" width="202" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+      <circle cx="22" cy="19" r="4.5" fill="#D97706" />
+      <text x="36" y="24" font-size="14" font-weight="500" fill="#1E293B">5 Native Agent Hooks</text>
+    </g>
+
+    <!-- Pill 3 -->
+    <g transform="translate(750, 190)">
+      <rect x="0" y="0" width="220" height="38" rx="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+      <circle cx="22" cy="19" r="4.5" fill="#0284C7" />
+      <text x="36" y="24" font-size="14" font-weight="500" fill="#1E293B">Parallel Webhooks (≤5s)</text>
+    </g>
+  </g>
+</svg>

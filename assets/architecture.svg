@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">HarnessBell Architecture and Parallel Webhook Fan-Out</title>
-  <desc id="arch-desc">Three-column architecture diagram showing Any Coding Agent CLI flowing into the HarnessBell Supervisor (Single-Flight Lock, Zero Project Writes, Additive Lifecycle Hooks, Crash &amp; Orphan Recovery) and fanning out in parallel to Slack, Discord, ntfy, and Custom Bot JSON webhooks within a 5-second cap.</desc>
+  <desc id="arch-desc">Three-column architecture diagram showing coding agent CLIs (Claude Code, Codex CLI, Gemini CLI, Cursor CLI, Antigravity, OpenCode, Pi Agent, Aider, and any POSIX CLI) flowing into the HarnessBell Supervisor (Single-Flight Lock, Zero Project Writes, Additive Lifecycle Hooks, Crash &amp; Orphan Recovery) and fanning out in parallel to Slack, Discord, ntfy, and OpenMausBot, OpenClaw, Hermes, n8n, and custom JSON webhooks within a 5-second cap.</desc>
 
   <defs>
     <linearGradient id="arch-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -70,41 +70,47 @@
       <text x="50" y="74" font-size="15.5" font-weight="700" fill="#F8FAFC">Any Coding Agent CLI</text>
       <line x1="50" y1="88" x2="288" y2="88" stroke="#1E293B" stroke-width="1" />
 
-      <!-- 6 CLI Rows -->
-      <g transform="translate(50, 102)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#F59E0B" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Claude Code</text>
+      <!-- 7 CLI Rows -->
+      <g transform="translate(50, 104)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#F59E0B" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">Claude Code</text>
       </g>
 
-      <g transform="translate(50, 152)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#10B981" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">OpenAI Codex CLI</text>
+      <g transform="translate(50, 146)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#10B981" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">OpenAI Codex CLI</text>
       </g>
 
-      <g transform="translate(50, 202)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#38BDF8" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Gemini CLI</text>
+      <g transform="translate(50, 188)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#38BDF8" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">Gemini CLI</text>
       </g>
 
-      <g transform="translate(50, 252)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#A78BFA" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Cursor CLI</text>
+      <g transform="translate(50, 230)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#A78BFA" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">Cursor CLI</text>
       </g>
 
-      <g transform="translate(50, 302)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#FB7185" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Antigravity (agy)</text>
+      <g transform="translate(50, 272)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#F472B6" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">Antigravity (agy)</text>
       </g>
 
-      <g transform="translate(50, 352)">
-        <rect x="0" y="0" width="238" height="42" rx="9" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
-        <circle cx="18" cy="21" r="4" fill="#94A3B8" />
-        <text x="32" y="26" font-size="13.5" font-weight="600" fill="#E2E8F0">Any POSIX CLI</text>
+      <g transform="translate(50, 314)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#2DD4BF" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">OpenCode · Pi Agent</text>
+      </g>
+
+      <g transform="translate(50, 356)">
+        <rect x="0" y="0" width="238" height="36" rx="8" fill="#1E293B" fill-opacity="0.65" stroke="#334155" stroke-width="1" />
+        <circle cx="18" cy="18" r="4" fill="#94A3B8" />
+        <text x="32" y="23" font-size="13" font-weight="600" fill="#E2E8F0">Aider · Any POSIX CLI</text>
       </g>
     </g>
 
@@ -215,8 +221,8 @@
         <rect x="0" y="0" width="306" height="62" rx="10" fill="#1E293B" fill-opacity="0.68" stroke="#334155" stroke-width="1" />
         <circle cx="24" cy="31" r="10" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1" />
         <circle cx="24" cy="31" r="3.5" fill="#38BDF8" />
-        <text x="44" y="28" font-size="14" font-weight="600" fill="#F8FAFC">Custom Bot / Webhook JSON</text>
-        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">Schema v1 · loopback proxy bypass</text>
+        <text x="44" y="28" font-size="13.5" font-weight="600" fill="#F8FAFC">OpenMausBot · OpenClaw · Hermes</text>
+        <text x="44" y="47" font-size="11" font-weight="400" fill="#94A3B8">Bot JSON &amp; n8n · loopback bypass</text>
       </g>
     </g>
 
